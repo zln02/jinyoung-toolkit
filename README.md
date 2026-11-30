@@ -1,4 +1,4 @@
-# jinyoung-toolkit
+# 한국어 리뷰 분석·AutoML 리포트 도구 — jinyoung-toolkit
 
 [![CI](https://github.com/zln02/jinyoung-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/zln02/jinyoung-toolkit/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/zln02/jinyoung-toolkit/graph/badge.svg)](https://codecov.io/gh/zln02/jinyoung-toolkit)
