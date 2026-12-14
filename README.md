@@ -6,27 +6,28 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg?logo=docker)](./Dockerfile)
 
-한국어 리뷰 분석 + AutoML 리포트 생성 도구. 웹 UI와 CLI 양쪽으로 쓸 수 있다.
+**한국어 리뷰와 표 데이터를 CSV로 받아 분석 결과를 PDF로 정리합니다.** 웹 화면과 명령줄에서 같은 도구를 사용할 수 있습니다.
+
+[실행 방법](#quickstart) · [웹 화면 코드](app.py) · [환경변수](#환경변수) · [테스트](#테스트)
+
+| 먼저 해볼 작업 | 예제 파일 | 확인할 결과 |
+|---|---|---|
+| 고객 의견에서 자주 나오는 표현 찾기 | [합성 리뷰 50건](tests/fixtures/sample_reviews_50.csv) | [감성 분류와 키워드 추출](review_analyzer/analyzer.py), PDF 리포트 |
+| 한 데이터셋에서 여러 모델 비교하기 | [합성 표 100행 × 10열](tests/fixtures/sample_tabular.csv) | [모델 학습과 비교](automl_reporter/runner.py), 변수 중요도와 리포트 |
+
+두 예제는 개인 데이터나 API 키 없이 분석 과정을 살펴보는 용도입니다. 실제 데이터의 분석 품질은 별도로 평가해야 합니다.
 
 ## Quickstart
 
-로컬에서 돌리려면 세 줄이면 된다.
+Python 3.11 환경에서 아래 명령을 실행합니다. 새 환경이 필요하면 [가상환경 설치 절차](#설치-가상환경-포함)를 먼저 확인하세요.
 
 ```bash
 git clone https://github.com/zln02/jinyoung-toolkit.git && cd jinyoung-toolkit
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-브라우저가 `http://localhost:8501` 로 열린다. 좌측에서 도구를 고르고
-**"샘플로 먼저 보기"** 를 누르면 데이터를 준비하지 않아도 결과물을 볼 수 있다.
-동봉된 샘플은 전부 합성 데이터라 **API 키도, 개인정보도 필요 없다.**
-
-- 리뷰 분석기 샘플: `tests/fixtures/sample_reviews_50.csv` (합성 리뷰 50건)
-- AutoML 샘플: `tests/fixtures/sample_tabular.csv` (합성 수치형 100행 × 10열)
-
-> 크롤링·LLM 셀렉터 추론 같은 선택 기능만 API 키가 필요하다. 자세한 건
-> [환경변수](#환경변수) 참조. 키 없이도 위 샘플 흐름은 전부 동작한다.
+[로컬 화면](http://localhost:8501)을 열고 **리뷰 분석 샘플로 시작** 또는 **AutoML 샘플로 시작**을 선택하세요. 외부 서비스를 쓰는 선택 기능은 [환경변수](#환경변수)를 확인하세요.
 
 ---
 
