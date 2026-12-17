@@ -37,11 +37,11 @@ def _render_landing() -> None:
     )
     st.write("")
 
-    # 3-메트릭 (시각적 신뢰도)
+    # 외부 수집 환경과 처리 시간에 따라 달라지지 않는 기능 안내
     render_metrics(
         {
-            "지원 사이트": "14개",
-            "리포트 생성": "5분",
+            "입력": "CSV · 예제",
+            "보고서": "PDF",
             "ML 모델 선택": "자동",
         },
         num_cols=3,
@@ -55,9 +55,9 @@ def _render_landing() -> None:
     with col1:
         with st.container(border=True):
             st.subheader("🛍️ 리뷰 분석기")
-            st.write("고객 리뷰 수집 → 감성 분석 → 키워드/워드클라우드 → PDF 납품까지.")
+            st.write("리뷰를 불러와 감성과 주요 단어를 분석하고 PDF로 저장합니다.")
             st.markdown(
-                "- 🛒 14개 사이트 자동 크롤링\n"
+                "- 🛒 CSV 또는 예제 사용 · 외부 수집은 사이트 정책과 설치 환경에 따라 달라집니다.\n"
                 "- 🧠 한국어 감성 + 키워드 추출\n"
                 "- 📄 PDF + ZIP 납품 패키지"
             )
